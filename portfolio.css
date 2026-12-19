@@ -325,7 +325,6 @@ main>#words{
              url("assets/images/testimonial-satin.jpg") center / cover no-repeat #580519;
 }
 #words h2{text-align:center;font-size:clamp(39px,4.45vw,68px);max-width:24ch;margin-bottom:clamp(44px,4.5vw,76px);text-shadow:0 2px 15px #21000855}
-.tcards{display:grid;gap:clamp(40px,4.2vw,68px)}
 .trow{overflow:hidden;container-type:inline-size}
 .trow:focus-visible{outline-offset:-4px!important}
 .track{display:flex;width:max-content;align-items:center}
@@ -333,19 +332,16 @@ main>#words{
   flex:0 0 max(360px,calc(var(--card-width,33cqw) - 14px));margin-right:22px;
   padding:22px 26px;border-radius:13px;background:var(--paper);color:var(--ink);
 }
-/* The second set repeats the first three widths for a seamless loop. */
-.r1 .tc:nth-child(3n+1){--card-width:35cqw}
-.r1 .tc:nth-child(3n+2){--card-width:30cqw}
-.r1 .tc:nth-child(3n){--card-width:35cqw}
-.r2 .tc:nth-child(3n+2){--card-width:39cqw}
-.r2 .tc:nth-child(3n){--card-width:28cqw}
+/* Repeat the six original card widths so the loop joins seamlessly. */
+.tc:is(:nth-child(6n+1),:nth-child(6n+3)){--card-width:35cqw}
+.tc:nth-child(6n+2){--card-width:30cqw}
+.tc:nth-child(6n+5){--card-width:39cqw}
+.tc:nth-child(6n){--card-width:28cqw}
 .tc blockquote{white-space:pre-line;font-size:14px;line-height:1.48;overflow-wrap:anywhere}
 .tc figcaption{color:var(--wine);font-size:14px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
 .tc[aria-hidden=true]{user-select:none}
-.r1.has-entered .track{animation:slide-right 62s linear infinite}
-.r2.has-entered .track{animation:slide-left 65s linear infinite}
+.trow.has-entered .track{animation:slide-right 124s linear infinite}
 .trow:not(.in-view) .track,.trow:is(:hover,:focus-within) .track{animation-play-state:paused}
-@keyframes slide-left{to{transform:translateX(-50%)}}
 @keyframes slide-right{from{transform:translateX(-50%)}}
 
 /* Contact and footer */
@@ -479,7 +475,6 @@ form input,textarea{font:400 16px/1.45 var(--body-font);color:var(--ink);padding
   .satin-backdrop::after{background-position:center,left center}
   #words h2{font-size:min(39px,10.5vw);margin-bottom:40px}
   .tc{flex-basis:min(88cqw,420px);padding:18px 20px;margin-right:14px}
-  .tcards{gap:36px}
   .trow{scrollbar-width:none}
   .colophon{padding-bottom:10px}
   .footer-bio,.footer-socials>span{font-size:10px}

@@ -1,0 +1,8 @@
+# Local design notes and development files
+assets/*.prompt.txt
+node_modules/
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
